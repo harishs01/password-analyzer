@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Password Strength Analyzer</h1>
+
+    <form method="POST">
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if result %}
+
+        <h2>Score: {{ result.score }}/100</h2>
+
+        <h2>
+            Strength:
+            {{ result.strength }}
+        </h2>
+
+        <ul>
+            {% for item in result.feedback %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
